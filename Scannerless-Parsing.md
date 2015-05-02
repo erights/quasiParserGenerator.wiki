@@ -59,7 +59,7 @@ The ```bnf``` language syntax
 ```
     "this" "." HOLE
 ```
-expresses a call to an external rule. The substitution value in the hole is expected to be a this-sensitive function whose this-value is expected to be a parser (i.e., an instance of a Parser class), and whose single argument is a position. It is expected to return a pair of a new position and either a semantic value or ```FAIL```. In other words, this external function is invoked *as if* it is a rule method of this parser.
+expresses a call to an external rule. The substitution value in the hole is expected to be a this-sensitive function whose this-value is expected to be a parser (i.e., an instance of a Parser class), and whose single argument is a position. It is expected to return a pair of a new position and either a semantic value or ```FAIL```. In other words, this external function is invoked *as if* it is a rule method of this parser. By virtue of packrat memoization, this function will be called at most once at any given position of a parse.
 
 The ```skip``` and ```match``` helper functions take a JavaScript RegExp (regular expression) object as argument, and returns a function that can be used as an external rule method. This rule method will eat as many characters as match the regular expression starting at the current position. The difference is that ```match``` defines an external rule method that first calls the ```SKIP``` rule, which is normally what you want. The ```skip``` function does not, which is typically only needed for defining components of the ```SKIP``` rule, such as ```SPACE``` and ```COMMENT``` above.
 
