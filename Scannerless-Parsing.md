@@ -1,6 +1,6 @@
 # Base Grammars
 
-Grammars writted using the ```bootbnf.bnf``` tag language always inherit from some base grammar. This package defines two such base grammars defined using JavaScript:
+Grammars writted using the ```bootbnf.bnf``` tag language always inherit from some base grammar. This package defines two such base grammars implemented in JavaScript:
 
   * ```defaultBaseGrammar``` as a lexer for defining a conventional two-level grammar
   * ```baseScannerless``` as a base for scannerless parsing.
