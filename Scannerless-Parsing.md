@@ -1,16 +1,31 @@
-# Scannerless Parsing
+# Base Grammars
 
-This package provides two base grammars not written in `bootbnf.bnf`:
+Grammars writted using the ```bootbnf.bnf``` tag language always inherit from some base grammar. This package defines two such base grammars defined using JavaScript:
 
   * ```defaultBaseGrammar``` as a lexer for defining a conventional two-level grammar
   * ```baseScannerless``` as a base for scannerless parsing.
 
+If no base grammar is explicitly specified, then the defined grammar implicitly inherits from ```defaultBaseGrammar```, which defines the token-level rules
+
+  * **```SKIP```** calls ```SPACE``` and ```COMMENT``` to skip whitespace tokens.
+  * **```SPACE```** contiguous whitespace characters.
+  * **```COMMENT```** a line comment.
+  * **```HOLE```** a ```${...}``` template string hole, i.e., an anti-quote. 
+  * **```EOF```** end of input.
+  * **```NUMBER```** uses JSON number syntax.
+  * **```STRING```** uses JSON string syntax.
+  * **```IDENT```** conventional alphanumeric identifier including underbar (```_```) and dollar (```$```).
+
+Except for ```SKIP```, ```SPACE```, and ```COMMENT```, all the other token-level rules first call SKIP to skip whatever a given grammar considers whitespace. Derived grammars should do likewise if they introduce new token-level rules. 
+
+# Scannerless Parsing
+
 The ```baseScannerless``` grammar defines only the rules
 
-  * ```SKIP``` which is meant to be overridden by derived grammars which wish to universally ignore whatever they consider to be whitespace. The default here matches only empty. The ```SKIP``` rule should always be defined so accept empty, so that it always succeeds. ```CHAR```, ```HOLE```, and ```EOF``` all call ```SKIP``` first. In derived grammars overriding ```SKIP```, further token-level rules should also start by calling ```SKIP```. 
-  * ```CHAR``` matches ```SKIP``` followed by a single character. Its semantic value is that character.
-  * ```HOLE``` matches ```SKIP``` followed by a template string hole, i.e., an embedded "```${...}" template string unquoted expression. Its semantic value is the hole number, i.e., the index into the array of substitution arguments.
-  * ```EOF``` matches only the end of input.
+  * **```SKIP```** which is meant to be overridden by derived grammars which wish to universally ignore whatever they consider to be whitespace. The default here matches only empty. The ```SKIP``` rule should always be defined so accept empty, so that it always succeeds. ```CHAR```, ```HOLE```, and ```EOF``` all call ```SKIP``` first. In derived grammars overriding ```SKIP```, further token-level rules should also start by calling ```SKIP```. 
+  * **```CHAR```** matches ```SKIP``` followed by a single character. Its semantic value is that character.
+  * **```HOLE```** matches ```SKIP``` followed by a template string hole, i.e., an embedded "```${...}" template string unquoted expression. Its semantic value is the hole number, i.e., the index into the array of substitution arguments.
+  * **```EOF```** matches only the end of input.
 
 The ```scannerless.es6``` module uses grammar inheritance to define a derived grammar, ```scannerless```, that provides the same token-level productions as ```defaultBaseGrammar``` in a scannerless manner.
 
