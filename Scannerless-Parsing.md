@@ -1,8 +1,8 @@
 # Base Grammars
 
-Grammars writted using the ```bootbnf.bnf``` tag language always inherit from some base grammar. This package defines two such base grammars implemented in JavaScript:
+Grammars writted using the ```bootbnf.bnf``` tag language always inherit from some base grammar. This package implements two such base grammars directly in JavaScript:
 
-  * ```defaultBaseGrammar``` as a lexer for defining a conventional two-level grammar
+  * ```defaultBaseGrammar``` as a simple lexer for defining a conventional two-level grammar.
   * ```baseScannerless``` as a base for scannerless parsing.
 
 If no base grammar is explicitly specified, then the defined grammar implicitly inherits from ```defaultBaseGrammar```, which defines the token-level rules
@@ -16,7 +16,14 @@ If no base grammar is explicitly specified, then the defined grammar implicitly 
   * **```STRING```** uses JSON string syntax.
   * **```IDENT```** conventional alphanumeric identifier including underbar (```_```) and dollar (```$```).
 
-Except for ```SKIP```, ```SPACE```, and ```COMMENT```, all the other token-level rules first call SKIP to skip whatever a given grammar considers whitespace. Derived grammars should do likewise if they introduce new token-level rules. 
+Except for ```SKIP```, ```SPACE```, and ```COMMENT```, all the other token-level rules first call SKIP to skip whatever a given grammar considers whitespace. Derived grammars should do likewise if they introduce new token-level rules.
+
+In grammars inheriting from ```defaultBaseGrammar```, quoted identifiers define keywords which are thereby excluded from the ```IDENT``` production. Recognition of other quoted punctuation should ideally be based on what quoted strings appear in the grammar definition. However, this simple lexer instead simply recognizes
+
+  * Any of ```[](){},;``` as a single character token.
+  * Any contiguous sequence of the characters ```:~@%&+=*<>.?|-^\/```.
+
+For defining little embedded DSLs, these simple rules work surprisingly well. For more sophicticated lexing needs, you can write an alternative to ```defaultBaseGrammar```, or you can use scannerless parsing.
 
 # Scannerless Parsing
 
